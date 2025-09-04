@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="OrderOverviewView">
+    <Title>SAPUI5 App</Title>
+    <FlowLayout id="mainFlowLayout">
+      <!-- Search Section -->
+      <MatrixLayout id="searchPanel" colCount="2" width="100%">
+        <MatrixLayoutCell colSpan="1" rowSpan="1" hAlign="begin" vAlign="middle">
+          <InputField id="searchField" value="{/searchQuery}" width="200px" placeholder="Search" />
+        </MatrixLayoutCell>
+        <MatrixLayoutCell colSpan="1" rowSpan="1" hAlign="begin" vAlign="middle">
+          <Button id="goButton" text="Go" onAction="onSearch" />
+        </MatrixLayoutCell>
+      </MatrixLayout>
+
+      <!-- Filter Section -->
+      <TextView id="filterHeader" text="Filter" design="Header1" />
+      <FormContainer id="filterContainer">
+        <FormElement id="statusFilterElement">
+          <Label id="statusLabel" text="Status" />
+          <DropDownByKey id="statusDropDown" selectedKey="{/filterStatus}" onSelect="onFilterStatusChange">
+            <Collection>
+              <CollectionElement key="ALL" value="Status" />
+              <CollectionElement key="IN_PROCESS" value="In Process" />
+              <CollectionElement key="SHIPPED" value="Shipped" />
+            </Collection>
+          </DropDownByKey>
+        </FormElement>
+      </FormContainer>
+
+      <!-- Orders Table Section -->
+      <Table id="ordersTable" dataSource="{/orderList}" visibleRowCount="4" width="100%">
+        <Columns>
+          <Column id="orderIdCol">
+            <TextView text="Order ID" />
+            <TableColumn cellId="orderIdCell">
+              <TextView text="{orderId}" />
+            </TableColumn>
+          </Column>
+          <Column id="productCol">
+            <TextView text="Product" />
+            <TableColumn cellId="productCell">
+              <TextView text="{productName}" />
+            </TableColumn>
+          </Column>
+          <Column id="statusCol">
+            <TextView text="Status" />
+            <TableColumn cellId="statusCell">
+              <TextView text="{statusText}" />
+            </TableColumn>
+          </Column>
+          <Column id="amountCol">
+            <TextView text="Amount" />
+            <TableColumn cellId="amountCell">
+              <TextView text="{amount}" />
+            </TableColumn>
+          </Column>
+        </Columns>
+        <Rows>
+          <TableRow>
+            <TextView text="050" />
+            <TextView text="Lamp" />
+            <TextView text="In Process" />
+            <TextView text="€ 45,00" />
+          </TableRow>
+          <TableRow>
+            <TextView text="081" />
+            <TextView text="Phone" />
+            <TextView text="Shipped" />
+            <TextView text="€ 200,00" />
+          </TableRow>
+          <TableRow>
+            <TextView text="109" />
+            <TextView text="Tablet" />
+            <TextView text="Shipped" />
+            <TextView text="€ 300,00" />
+          </TableRow>
+          <TableRow>
+            <TextView text="123" />
+            <TextView text="Chair" />
+            <TextView text="In Process" />
+            <TextView text="€ 70,00" />
+          </TableRow>
+        </Rows>
+      </Table>
+    </FlowLayout>
+  </View>
+
+  <Controller name="OrderOverviewViewController">
+    <Methods>
+      <Method name="onSearch">
+        <Description>Handles the action when the 'Go' button for search is clicked. It would typically read the value from 'searchField' and update the 'orderList' context node.</Description>
+        <Parameter name="event" type="IWDEvent"/>
+      </Method>
+      <Method name="onFilterStatusChange">
+        <Description>Handles the selection change in the 'Status' dropdown filter. It would typically read the selected key from 'statusDropDown' and filter the 'orderList' context node.</Description>
+        <Parameter name="event" type="IWDEvent"/>
+      </Method>
+      <Method name="wdDoInit">
+        <Description>Initialization method for the view controller. Used to populate initial data for context nodes like 'searchQuery', 'filterStatus', and 'orderList'.</Description>
+        <Parameter name="event" type="IWDEvent"/>
+        <!-- Example of context initialization logic:
+        // Populate search query
+        wdContext.currentContextElement().setSearchQuery("");
+
+        // Populate filter status dropdown options
+        // Assuming 'statusCollection' is a context node for dropdown values
+        // wdContext.nodeStatusCollection().bind(StatusData.getStatuses());
+        wdContext.currentContextElement().setFilterStatus("ALL"); // Set 'Status' as default selected value
+
+        // Populate table data
+        // Assuming 'orderList' is a context node for table rows
+        // wdContext.nodeOrderList().bind(OrderData.getAllOrders());
+        -->
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.OrderOverviewView"
+  displayBlock="true">
+  <Page title="OrderOverviewView" enableScrolling="true">
+    <content>
+      <Title id="title_u7e1jpjk" text="SAPUI5 App"/>
+      <form:SimpleForm id="mainFlowLayout">
+        <layout:Grid id="searchPanel" width="100%">
+          <Text id="matrixlayoutcell_6cymu9op"/>
+          <Text id="matrixlayoutcell_cbuwc21v"/>
+        </layout:Grid>
+        <Text id="filterHeader" text="Filter"/>
+        <form:SimpleForm id="filterContainer">
+          <form:FormElement id="statusFilterElement">
+          </form:FormElement>
+        </form:SimpleForm>
+        <Table id="ordersTable" width="100%">
+          <Text id="columns_1oxtyx8w"/>
+          <Text id="rows_5lrg7w5w"/>
+        </Table>
+      </form:SimpleForm>
+    </content>
+  </Page>
+</mvc:View>
